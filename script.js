@@ -230,3 +230,26 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   items.forEach(item => observer.observe(item));
 }
 
+
+// Color aura follows mouse movement only; no persistent animation loop.
+(() => {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const aura = document.createElement('div');
+  aura.className = 'cursor-aura'; aura.setAttribute('aria-hidden', 'true');
+  document.body.append(aura);
+  let frame = 0, x = 0, y = 0;
+  const hide = () => aura.classList.remove('active');
+  window.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') { hide(); return; }
+    x = event.clientX; y = event.clientY;
+    aura.classList.add('active');
+    if (!frame) frame = requestAnimationFrame(() => {
+      aura.style.transform = `translate3d(${x - 75}px, ${y - 75}px, 0)`;
+      aura.style.setProperty('--aura-hue', String((x / innerWidth * 160 + y / innerHeight * 100 + 260) % 360));
+      frame = 0;
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  enabled.addEventListener('change', hide);
+})();
