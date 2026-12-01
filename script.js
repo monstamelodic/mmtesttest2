@@ -172,8 +172,9 @@ if (discordButtons.length) {
     </div>`;
   document.body.append(modal);
   let returnFocus = null;
-  const markSeen = () => { try { sessionStorage.setItem('monstaDiscordSeen', '1'); } catch {} };
-  const wasSeen = () => { try { return sessionStorage.getItem('monstaDiscordSeen') === '1'; } catch { return false; } };
+  let invitationSeen = false;
+  const markSeen = () => { invitationSeen = true; };
+  const wasSeen = () => invitationSeen;
   const close = () => {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
@@ -189,7 +190,7 @@ if (discordButtons.length) {
     document.body.classList.add('modal-open');
     modal.querySelector('.discord-close').focus();
   };
-  // Start the home-page invitation only after a visitor interacts; once per session.
+  // Start the home-page invitation only after a visitor interacts; once per page load.
   let invitationTimer;
   if (document.querySelector('#home') && !wasSeen()) {
     const interactions = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'];
@@ -244,8 +245,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     x = event.clientX; y = event.clientY;
     aura.classList.add('active');
     if (!frame) frame = requestAnimationFrame(() => {
-      aura.style.transform = `translate3d(${x - 75}px, ${y - 75}px, 0)`;
-      aura.style.setProperty('--aura-hue', String((x / innerWidth * 160 + y / innerHeight * 100 + 260) % 360));
+      aura.style.transform = `translate3d(${x - 18}px, ${y - 18}px, 0)`;
       frame = 0;
     });
   }, {passive:true});

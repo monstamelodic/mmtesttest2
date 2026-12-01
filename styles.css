@@ -352,3 +352,7 @@ p,dd,.staff-nameplate,.role-card,.social-card small{overflow-wrap:anywhere}
  .winner-copy{padding:22px 12px 16px}.discord-panel .winner-rainbow{font-size:clamp(18px,5.3vw,30px);letter-spacing:-.045em;overflow-wrap:anywhere}.discord-panel .winner-won{font-size:clamp(34px,10vw,60px)}.discord-panel .discord-later{min-height:44px;font-size:14px}.winner-join{min-height:48px}
 }
 @media(hover:none){.member-card:not(.is-open):hover .member-bio{opacity:0;visibility:hidden;transform:translateY(15px)}}
+
+/* Quiet desktop cursor ring. */
+.cursor-aura{width:36px;height:36px;background:none;border:1.5px solid #9cde9d;box-shadow:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura.active{opacity:.65}}
